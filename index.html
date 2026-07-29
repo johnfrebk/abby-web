@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Abby TPV - Sistema POS para tu negocio</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    
+    <!-- Font Awesome (íconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    
+    <style>
+        /* ========== RESET Y BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #1e1e2f;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== BOTONES ========== */
+        .btn-primary {
+            background-color: #0BC2BB;
+            color: #FFFFFF;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(11, 194, 187, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: #0a9e98;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(11, 194, 187, 0.5);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #FFFFFF;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid #FFFFFF;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background-color: #FFFFFF;
+            color: #0F388F;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #0F388F;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 2px solid #0F388F;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            background-color: #0F388F;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        /* ========== HEADER / NAVBAR ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            padding: 16px 0;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #0F388F, #057CA7);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(15, 56, 143, 0.3);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0F388F;
+        }
+
+        .logo-text span {
+            color: #057CA7;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: #1e1e2f;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #0BC2BB;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #0F388F;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: #0BC2BB;
+            color: #FFFFFF !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background: #0a9e98;
+            transform: translateY(-2px);
+            color: #FFFFFF !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: #0F388F;
+            border-radius: 4px;
+            transition: 0.3s ease;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, #0F388F 0%, #057CA7 70%, #0BC2BB 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(11, 194, 187, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: #FFFFFF;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 .highlight {
+            color: #0BC2BB;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 36px;
+            max-width: 520px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 550px;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s ease;
+            border: 4px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Placeholder visual para la imagen (puedes reemplazarla) */
+        .hero-placeholder {
+            width: 100%;
+            max-width: 550px;
+            aspect-ratio: 16/10;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            border: 3px dashed rgba(255, 255, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+            gap: 12px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-placeholder i {
+            font-size: 48px;
+            opacity: 0.7;
+        }
+
+        /* ========== SECCIÓN BENEFICIOS ========== */
+        .benefits {
+            padding: 80px 0;
+            background: #FFFFFF;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0F388F;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: #5a5a7a;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-header .accent-line {
+            width: 60px;
+            height: 4px;
+            background: #0BC2BB;
+            margin: 16px auto 0;
+            border-radius: 4px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .benefit-card {
+            background: #F8FAFF;
+            padding: 36px 28px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(15, 56, 143, 0.12);
+            border-color: #0BC2BB;
+            background: #FFFFFF;
+        }
+
+        .benefit-card .icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, #0F388F, #057CA7);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: #FFFFFF;
+            box-shadow: 0 8px 24px rgba(15, 56, 143, 0.25);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0F388F;
+            margin-bottom: 12px;
+        }
+
+        .benefit-card p {
+            color: #5a5a7a;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ========== SECCIÓN CARACTERÍSTICAS ========== */
+        .features {
+            padding: 80px 0;
+            background: #F8FAFF;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 20px;
+            background: #FFFFFF;
+            padding: 28px 24px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border-left: 4px solid #0BC2BB;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .feature-item:hover {
+            transform: translateX(6px);
+            box-shadow: 0 8px 30px rgba(15, 56, 143, 0.08);
+        }
+
+        .feature-item .icon {
+            font-size: 28px;
+            color: #057CA7;
+            min-width: 40px;
+            margin-top: 4px;
+        }
+
+        .feature-item h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0F388F;
+            margin-bottom: 6px;
+        }
+
+        .feature-item p {
+            color: #5a5a7a;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        /* ========== SECCIÓN NOVEDADES ========== */
+        .news {
+            padding: 80px 0;
+            background: #FFFFFF;
+        }
+
+        .news-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .news-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 20px;
+            background: #F8FAFF;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            color: #1e1e2f;
+        }
+
+        .news-item:hover {
+            background: #eef2ff;
+            transform: translateX(4px);
+        }
+
+        .news-item i {
+            color: #0BC2BB;
+            font-size: 18px;
+            min-width: 24px;
+        }
+
+        .news-item .tag {
+            background: #0BC2BB;
+            color: #FFFFFF;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 50px;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        /* ========== SECCIÓN DESCARGA ========== */
+        .download {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #0F388F 0%, #057CA7 100%);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .download::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(11, 194, 187, 0.1);
+            border-radius: 50%;
+        }
+
+        .download-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .download-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+
+        .download-content p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .download-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .download-box .version {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 6px;
+        }
+
+        .download-box .filename {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 12px;
+            font-family: monospace;
+        }
+
+        .download-box .requirements {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.9rem;
+            margin: 16px 0 24px;
+        }
+
+        .download-box .requirements i {
+            margin: 0 12px 0 4px;
+        }
+
+        .download-box .btn-primary {
+            font-size: 1.1rem;
+            padding: 16px 48px;
+            background: #0BC2BB;
+            box-shadow: 0 4px 20px rgba(11, 194, 187, 0.5);
+        }
+
+        .download-box .btn-primary:hover {
+            background: #0a9e98;
+            box-shadow: 0 8px 30px rgba(11, 194, 187, 0.6);
+        }
+
+        .download-box .date {
+            margin-top: 16px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0a1a3a;
+            padding: 48px 0 24px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo-text {
+            color: #FFFFFF;
+            font-size: 1.3rem;
+        }
+
+        .footer-brand .logo-text span {
+            color: #0BC2BB;
+        }
+
+        .footer-brand p {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            max-width: 280px;
+            line-height: 1.7;
+        }
+
+        .footer-col h5 {
+            color: #FFFFFF;
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        .footer-col a {
+            display: block;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: #0BC2BB;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin: 0 auto 36px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .hero-image img,
+            .hero-placeholder {
+                max-width: 400px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-list {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                background: #FFFFFF;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: 24px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+                gap: 16px;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                padding: 130px 0 60px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-brand p {
+                margin: 12px auto 0;
+            }
+
+            .download-box {
+                padding: 24px 16px;
+            }
+
+            .download-box .filename {
+                font-size: 1rem;
+                word-break: break-all;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">A</div>
+                <span class="logo-text">Abby<span>Software</span></span>
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#benefits">Características</a></li>
+                <li><a href="#news">Novedades</a></li>
+                <li><a href="#download">Descargas</a></li>
+                <li><a href="#footer">Contacto</a></li>
+                <li><a href="#download" class="nav-cta">Descargar Demo</a></li>
+            </ul>
+
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>
+                    Gestiona tu negocio con <br/><span class="highlight">simplicidad</span>
+                </h1>
+                <p>
+                    Abby TPV es la solución todo-en-uno que tu pequeño negocio estaba esperando. 
+                    Facturación, control de gastos y administración de clientes con rapidez y sin complicaciones.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#download" class="btn-primary">
+                        <i class="fas fa-download" style="margin-right: 8px;"></i> Descarga la Demo
+                    </a>
+                    <a href="#benefits" class="btn-secondary">
+                        <i class="fas fa-info-circle" style="margin-right: 8px;"></i> Conoce más
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="img/menu-principal.png" alt="Abby TPV interfaz" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BENEFICIOS ========== -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2>Todo lo que necesitas en un solo lugar</h2>
+                <p>Diseñado especialmente para pequeños negocios, talleres y supermercados.</p>
+                <div class="accent-line"></div>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="icon"><i class="fas fa-file-invoice"></i></div>
+                    <h3>Facturación Rápida</h3>
+                    <p>Emite facturas de productos y servicios con un funcionamiento ágil. Incluye modo <strong>Factura Rápida</strong> para supermercados.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon"><i class="fas fa-tools"></i></div>
+                    <h3>Órdenes de Servicio</h3>
+                    <p>Ideal para talleres y servicios técnicos. Gestiona reparaciones, asigna técnicos y genera reportes por cada profesional.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Control Total</h3>
+                    <p>Créditos, informes de ventas, cuadre de caja y cuentas por cobrar. Todo con gráficos estadísticos en tiempo real.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CARACTERÍSTICAS ========== -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Características destacadas</h2>
+                <p>Funcionalidades que hacen la diferencia en tu día a día.</p>
+                <div class="accent-line"></div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="icon"><i class="fas fa-cash-register"></i></div>
+                    <div>
+                        <h4>Cajero amigable</h4>
+                        <p>Interfaz intuitiva con búsqueda rápida de productos y clientes. Puedes abrir varios cajeros simultáneamente.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon"><i class="fas fa-user-cog"></i></div>
+                    <div>
+                        <h4>Administración mejorada</h4>
+                        <p>Nueva interfaz con íconos más grandes y acceso directo por teclado a los módulos más usados. Gráfica de documentos del año.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon"><i class="fas fa-whatsapp"></i></div>
+                    <div>
+                        <h4>WhatsApp integrado</h4>
+                        <p>Envía facturas, órdenes de servicio y textos predefinidos directamente desde la plataforma. Copia automática al portapapeles.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon"><i class="fas fa-file-pdf"></i></div>
+                    <div>
+                        <h4>Informes y reportes</h4>
+                        <p>Cuadre de caja en formato POS, ventas por rango de fechas, cuentas por cobrar por cliente y más.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon"><i class="fas fa-boxes"></i></div>
+                    <div>
+                        <h4>Inventario básico</h4>
+                        <p>Control de stock de productos, con posibilidad de modificar compras en la misma ventana de carga.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                    <div>
+                        <h4>Seguridad y control</h4>
+                        <p>Pregunta antes de cerrar el programa. Lista de precios interna visible solo para administradores.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== NOVEDADES ========== -->
+    <section class="news" id="news">
+        <div class="container">
+            <div class="section-header">
+                <h2>Últimas novedades</h2>
+                <p>Mejoras recientes para hacerte la vida más fácil.</p>
+                <div class="accent-line"></div>
+            </div>
+
+            <div class="news-list">
+                <div class="news-item">
+                    <i class="fas fa-check-circle"></i>
+                    Informe de ventas por rango de fechas (independiente por usuario)
+                    <span class="tag">Nuevo</span>
+                </div>
+                <div class="news-item">
+                    <i class="fas fa-check-circle"></i>
+                    Mejora en búsqueda de productos y clientes en el cajero
+                    <span class="tag">Mejora</span>
+                </div>
+                <div class="news-item">
+                    <i class="fas fa-check-circle"></i>
+                    Textos predefinidos para WhatsApp
+                    <span class="tag">Nuevo</span>
+                </div>
+                <div class="news-item">
+                    <i class="fas fa-check-circle"></i>
+                    Asignación de técnicos en órdenes de servicio
+                    <span class="tag">Mejora</span>
+                </div>
+                <div class="news-item">
+                    <i class="fas fa-check-circle"></i>
+                    Impresión en impresora POS desde el módulo de facturación
+                    <span class="tag">Nuevo</span>
+                </div>
+                <div class="news-item">
+                    <i class="fas fa-check-circle"></i>
+                    Nueva interfaz de Administración con acceso rápido por teclado
+                    <span class="tag">Rediseño</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TUTORIALES ========== -->
+    <section class="features" id="tutorials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tutoriales</h2>
+                <p>Aprende a sacarle el máximo provecho a Abby TPV con estos videos.</p>
+                <div class="accent-line"></div>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto; position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px; box-shadow: 0 20px 50px rgba(15, 56, 143, 0.15);">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/DfNRBMSlbbs?si=nfoyNF3YQ3U1bnYv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 16px;"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== DESCARGA ========== -->
+    <section class="download" id="download">
+        <div class="container download-content">
+            <h2>Prueba Abby TPV gratis</h2>
+            <p>Descarga la versión de prueba y descubre todo lo que Abby TPV puede hacer por tu negocio.</p>
+
+            <div class="download-box">
+                <div class="version">Última versión</div>
+                <div class="filename">abby2.1.0.exe</div>
+                <p style="color: rgba(255,255,255,0.8); font-size:0.95rem; margin-bottom:8px;">
+                    <i class="fas fa-info-circle"></i> La versión de prueba te permite usar el programa completamente hasta completar <strong>50 documentos</strong> (facturas, recibos, órdenes de servicio, etc.)
+                </p>
+                <div class="requirements">
+                    <i class="fas fa-windows"></i> Windows 7 · 8 · 10 · 11 &nbsp;|&nbsp;
+                    <i class="fas fa-microchip"></i> Celeron o superior &nbsp;|&nbsp;
+                    <i class="fas fa-memory"></i> 4 GB RAM &nbsp;|&nbsp;
+                    <i class="fas fa-hdd"></i> 10 MB
+                </div>
+                <a href="https://drive.google.com/drive/folders/1CUJyrbDFJDGwIkESC7q2ZoAr48Ih4G4h" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:1.1rem; padding:16px 48px;">
+                    <i class="fas fa-download" style="margin-right:10px;"></i> Descargar ahora
+                </a>
+                <div style="margin-top: 16px;">
+                    <a href="https://drive.google.com/drive/folders/1gNXhzpwbUwOsiiY-7ohkYO_e15MHYxe7" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.8); font-size:0.9rem; text-decoration: underline;">Otras descargas...</a>
+                </div>
+                <div class="date">Última modificación: 23/06/2025</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-text">Abby<span>Software</span></div>
+                    <p>Simplifica tus procesos, gana eficiencia y dedica más tiempo a hacer crecer tu negocio.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Navegación</h5>
+                    <a href="#hero">Inicio</a>
+                    <a href="#benefits">Características</a>
+                    <a href="#news">Novedades</a>
+                    <a href="#download">Descargas</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Soporte</h5>
+                    <a href="#">Tutoriales</a>
+                    <a href="#">Preguntas Frecuentes</a>
+                    <a href="#">Contacto</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Legal</h5>
+                    <a href="#">Términos de uso</a>
+                    <a href="#">Política de privacidad</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Abby Software. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // Menú hamburguesa
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Cerrar menú al hacer clic en un enlace (mobile)
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Efecto de scroll en el header (sombras)
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 30px rgba(0,0,0,0.12)';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+            }
+        });
+    </script>
+
+</body>
+</html>
